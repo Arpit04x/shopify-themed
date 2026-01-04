@@ -1,0 +1,39 @@
+{% comment %}
+  Stratos Theme - Header Section
+{% endcomment %}
+
+<header class="site-header">
+  <div class="container flex justify-between items-center" style="padding-top: var(--spacing-md); padding-bottom: var(--spacing-md);">
+    <a href="/" class="header__logo">
+      <h1 class="h2" style="margin: 0;">{{ shop.name }}</h1>
+    </a>
+
+    <nav class="header__nav hidden md:block">
+      <ul class="flex" style="gap: var(--spacing-md); list-style: none;">
+        {% for link in linklists.main-menu.links %}
+          <li>
+            <a href="{{ link.url }}" class="header__link">
+              {{ link.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="header__icons flex" style="gap: var(--spacing-sm);">
+      <a href="/cart" class="header__icon" onclick="event.preventDefault(); openCart();">
+        Cart 
+        <span class="cart-count">
+          {% if cart.item_count > 0 %}({{ cart.item_count }}){% endif %}
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

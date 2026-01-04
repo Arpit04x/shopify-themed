@@ -1,0 +1,145 @@
+{% comment %}
+  Stratos Theme - Main Product Section
+  Layout: Sticky Gallery (Left) | Sticky Info (Right)
+{% endcomment %}
+
+<section class="product-container container">
+  <div class="product-layout">
+    
+    <!-- Left: Media Gallery -->
+    <div class="product-media-gallery">
+      {% for media in product.media %}
+        <div class="product-media-item">
+          {{ media | image_url: width: 1200 | image_tag: 
+            loading: 'lazy', 
+            sizes: '(min-width: 900px) 50vw, 100vw',
+            widths: '600, 800, 1000, 1200'
+          }}
+        </div>
+      {% else %}
+         {{ 'product-1' | placeholder_svg_tag: 'product-media-item' }}
+      {% endfor %}
+    </div>
+
+    <!-- Right: Product Info -->
+    <div class="product-info">
+      
+      <!-- Header -->
+      <div class="product-header">
+        <h1 class="h2" style="margin-bottom: var(--spacing-xs);">{{ product.title }}</h1>
+        <div class="product-price">
+          {% if product.compare_at_price > product.price %}
+            <span class="visually-hidden">Regular price</span>
+            <s style="color: var(--color-text-light); margin-right: 0.5rem;">{{ product.compare_at_price | money }}</s>
+          {% endif %}
+          {{ product.price | money }}
+        </div>
+      </div>
+
+      <!-- Add to Cart Form -->
+      {% form 'product', product %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        <!-- Variants -->
+        {% unless product.has_only_default_variant %}
+          {% for option in product.options_with_values %}
+            <div style="margin-bottom: var(--spacing-md);">
+              <label class="variant-label">{{ option.name }}</label>
+              <fieldset class="variant-fieldset">
+                {% for value in option.values %}
+                  <div style="display:inline-block; position:relative;">
+                    <input type="radio" 
+                           id="Option-{{ section.id }}-{{ forloop.parentloop.index0 }}-{{ forloop.index0 }}"
+                           name="options[{{ option.name | escape }}]" 
+                           value="{{ value | escape }}"
+                           class="variant-input"
+                           {% if option.selected_value == value %}checked{% endif %}
+                    >
+                    <label for="Option-{{ section.id }}-{{ forloop.parentloop.index0 }}-{{ forloop.index0 }}" class="variant-button">
+                      {{ value }}
+                    </label>
+                  </div>
+                {% endfor %}
+              </fieldset>
+            </div>
+          {% endfor %}
+        {% endunless %}
+
+        <!-- Quantity -->
+        <div style="margin-bottom: var(--spacing-md);">
+          <label class="variant-label">Quantity</label>
+          <div class="quantity-selector">
+            <button type="button" class="quantity-btn" onclick="this.nextElementSibling.stepDown()">-</button>
+            <input type="number" name="quantity" value="1" min="1" class="quantity-input" style="-moz-appearance: textfield;">
+            <button type="button" class="quantity-btn" onclick="this.previousElementSibling.stepUp()">+</button>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div style="margin-bottom: var(--spacing-md);">
+          <button type="submit" name="add" class="btn" style="width: 100%; transition: opacity 0.3s;" {% unless product.available %}disabled{% endunless %}>
+            {% if product.available %}
+              Add to Cart - {{ product.price | money }}
+            {% else %}
+              Sold Out
+            {% endif %}
+          </button>
+        </div>
+      {% endform %}
+
+      <!-- Accordions -->
+      <div class="product-details">
+        {% if product.description != blank %}
+          <details class="accordion" open>
+            <summary class="accordion__summary">
+              Description
+              <span>+</span>
+            </summary>
+            <div class="accordion__content">
+              {{ product.description }}
+            </div>
+          </details>
+        {% endif %}
+
+        <details class="accordion">
+          <summary class="accordion__summary">
+            Shipping & Returns
+            <span>+</span>
+          </summary>
+          <div class="accordion__content">
+            <p>Free shipping on all orders over $200. We accept returns within 30 days of purchase.</p>
+          </div>
+        </details>
+        
+         <details class="accordion">
+          <summary class="accordion__summary">
+            Care Instructions
+            <span>+</span>
+          </summary>
+          <div class="accordion__content">
+             <p>Spot clean only. Do not machine wash.</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple Variant Switcher Logic (Vanilla Object Update)
+  // Note: A full implementation would update the URL and 'Add to Cart' button dynamically.
+  // This is a minimal example for the visual implementation.
+  document.addEventListener('change', function(e) {
+    if(e.target.matches('.variant-input')) {
+      console.log('Variant changed to:', e.target.value);
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": []
+}
+{% endschema %}

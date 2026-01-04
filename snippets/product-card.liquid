@@ -1,0 +1,36 @@
+<div class="product-card group">
+  <a href="{{ product.url }}" class="product-card__link" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:1;">
+    <span class="visually-hidden">{{ product.title }}</span>
+  </a>
+
+  <div class="product-card__image-wrapper">
+    {% if product.featured_image != blank %}
+      {{ product.featured_image | image_url: width: 600 | image_tag: 
+        loading: 'lazy', 
+        class: 'product-card__image',
+        sizes: '(min-width: 768px) 25vw, 50vw'
+      }}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__image' }}
+    {% endif %}
+
+    <!-- Quick Add Button -->
+    <button class="product-card__quick-add" aria-label="Quick Add">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="product-card__info">
+    <h3 class="product-card__title">{{ product.title | default: 'Example Product' }}</h3>
+    <div class="product-card__price">
+      {% if product.price_varies %}
+        From {{ product.price_min | money }}
+      {% else %}
+        {{ product.price | money }}
+      {% endif %}
+    </div>
+  </div>
+</div>

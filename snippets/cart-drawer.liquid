@@ -1,0 +1,58 @@
+<div id="CartDrawer" class="cart-drawer" aria-hidden="true">
+  <div class="cart-drawer__backdrop" onclick="closeCart()"></div>
+  
+  <div class="cart-drawer__content">
+    <div class="cart-drawer__header">
+      <h2 class="h3">Your Cart</h2>
+      <button class="cart-drawer__close" onclick="closeCart()" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div id="CartDrawerItems" class="cart-drawer__items">
+      {% if cart.item_count == 0 %}
+        <div class="cart-drawer__empty">
+          <p>Your cart is empty.</p>
+          <button onclick="closeCart()" class="btn btn-secondary" style="margin-top: var(--spacing-sm);">Continue Shopping</button>
+        </div>
+      {% else %}
+        <form action="{{ routes.cart_url }}" method="post" id="cart-drawer-form">
+          {% for item in cart.items %}
+            <div class="cart-drawer__item" data-line="{{ forloop.index }}">
+              <div class="cart-drawer__image-wrapper">
+                {% if item.image %}
+                  {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', class: 'cart-drawer__image' }}
+                {% endif %}
+              </div>
+              
+              <div class="cart-drawer__item-info">
+                <a href="{{ item.url }}" class="cart-drawer__item-title h4">{{ item.product.title }}</a>
+                {% unless item.product.has_only_default_variant %}
+                  <p class="cart-drawer__variant-title">{{ item.variant.title }}</p>
+                {% endunless %}
+                
+                <div class="cart-drawer__item-bottom">
+                  <div class="quantity-selector quantity-selector--sm">
+                    <button type="button" class="quantity-btn" onclick="updateQuantity({{ forloop.index }}, {{ item.quantity | minus: 1 }})">-</button>
+                    <input type="number" class="quantity-input" value="{{ item.quantity }}" readonly>
+                    <button type="button" class="quantity-btn" onclick="updateQuantity({{ forloop.index }}, {{ item.quantity | plus: 1 }})">+</button>
+                  </div>
+                  <span class="cart-drawer__price">{{ item.final_line_price | money }}</span>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </form>
+      {% endif %}
+    </div>
+
+    <div class="cart-drawer__footer">
+      {% if cart.item_count > 0 %}
+        <div class="flex justify-between items-center" style="margin-bottom: var(--spacing-sm);">
+          <span class="h4">Subtotal</span>
+          <span class="h4">{{ cart.total_price | money }}</span>
+        </div>
+        <p class="text-sm" style="color: var(--color-text-light); margin-bottom: var(--spacing-md);">Shipping & taxes calculated at checkout</p>
+        <button type="submit" form="cart-drawer-form" name="checkout" class="btn" style="width: 100%;">Checkout</button>
+      {% endif %}
+    </div>
+  </div>
+</div>

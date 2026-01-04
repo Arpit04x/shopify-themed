@@ -1,0 +1,232 @@
+<!doctype html>
+<html class="no-js" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Stratos Theme - Static Preview</title>
+    <meta name="description" content="Premium, minimalistic, high-end streetwear.">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/application.css">
+    
+    <!-- Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  </head>
+
+  <body class="template-index">
+    
+    <!-- SECTIONS: HEADER -->
+    <header class="site-header">
+      <div class="container flex justify-between items-center" style="padding-top: var(--spacing-md); padding-bottom: var(--spacing-md);">
+        <a href="index.html" class="header__logo">
+          <h1 class="h2" style="margin: 0;">Stratos</h1>
+        </a>
+
+        <nav class="header__nav hidden md:block">
+          <ul class="flex" style="gap: var(--spacing-md); list-style: none;">
+            <li><a href="#" class="header__link">Shop</a></li>
+            <li><a href="#" class="header__link">Collections</a></li>
+            <li><a href="#" class="header__link">About</a></li>
+            <li><a href="#" class="header__link">Journal</a></li>
+          </ul>
+        </nav>
+
+        <div class="header__icons flex" style="gap: var(--spacing-sm);">
+          <a href="#" class="header__icon" onclick="event.preventDefault(); openCart();">
+            Cart <span class="cart-count"></span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="MainContent" tabindex="-1">
+      
+      <!-- SECTIONS: HERO -->
+      <section class="hero">
+        <!-- Background Marquee -->
+        <div class="marquee-wrapper">
+          <div class="marquee">
+            <div class="marquee__inner">
+              <span class="marquee__text">STRATOS STRATOS STRATOS</span>
+              <span class="marquee__text">STRATOS STRATOS STRATOS</span>
+              <span class="marquee__text">STRATOS STRATOS STRATOS</span>
+              <span class="marquee__text">STRATOS STRATOS STRATOS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="container hover-reveal">
+          <div class="hero__grid">
+            
+            <div class="hero__content fade-in">
+              <h1 style="font-size: clamp(3rem, 5vw, 6rem); line-height: 1; margin-bottom: var(--spacing-md);">
+                Stratos Aether II
+              </h1>
+
+              <div style="max-width: 500px; margin-bottom: var(--spacing-lg);">
+                <p class="text-lg" style="color: var(--color-text-light);">
+                  The Legend Consultant. Everything you loved, elevated. The Aether II is the next leap in our journey to the stars.
+                </p>
+              </div>
+
+              <a href="#" class="btn">
+                Pre-order Now - $289.00
+              </a>
+            </div>
+
+            <div class="hero__image-wrapper animate-float">
+               <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=1000&auto=format&fit=crop" 
+                    alt="Hero Shoe" 
+                    class="hero__image" 
+                    style="width: 100%; height: auto; display: block;">
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTIONS: FEATURED COLLECTION -->
+      <section class="section" style="padding: var(--spacing-xl) 0;">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="h2">New Arrivals</h2>
+            <a href="#" class="btn-secondary btn" style="padding: 0.5rem 1.5rem; font-size: var(--text-sm);">View All</a>
+          </div>
+
+          <div class="product-grid">
+            <!-- Product Card 1 -->
+            <div class="product-card group">
+              <a href="#" class="product-card__link" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:1;">
+                <span class="visually-hidden">Void Walker</span>
+              </a>
+
+              <div class="product-card__image-wrapper">
+                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=800&auto=format&fit=crop" class="product-card__image" alt="Product">
+                <button class="product-card__quick-add" aria-label="Quick Add">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="product-card__info">
+                <h3 class="product-card__title">Void Walker</h3>
+                <div class="product-card__price">$149.00</div>
+              </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card group">
+              <a href="#" class="product-card__link" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:1;">
+                <span class="visually-hidden">Lunar Core</span>
+              </a>
+
+              <div class="product-card__image-wrapper">
+                <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=800&auto=format&fit=crop" class="product-card__image" alt="Product">
+                <button class="product-card__quick-add" aria-label="Quick Add">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="product-card__info">
+                <h3 class="product-card__title">Lunar Core</h3>
+                <div class="product-card__price">$189.00</div>
+              </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card group">
+              <a href="#" class="product-card__link" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:1;">
+                <span class="visually-hidden">Solar Flare</span>
+              </a>
+
+              <div class="product-card__image-wrapper">
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=800&auto=format&fit=crop" class="product-card__image" alt="Product">
+                <button class="product-card__quick-add" aria-label="Quick Add">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="product-card__info">
+                <h3 class="product-card__title">Solar Flare</h3>
+                <div class="product-card__price">$210.00</div>
+              </div>
+            </div>
+            
+             <!-- Product Card 4 -->
+            <div class="product-card group">
+              <a href="#" class="product-card__link" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:1;">
+                <span class="visually-hidden">Nebula X</span>
+              </a>
+
+              <div class="product-card__image-wrapper">
+                <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=800&auto=format&fit=crop" class="product-card__image" alt="Product">
+                <button class="product-card__quick-add" aria-label="Quick Add">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="product-card__info">
+                <h3 class="product-card__title">Nebula X</h3>
+                <div class="product-card__price">$159.00</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SECTIONS: FOOTER -->
+    <footer class="site-footer" style="padding-top: var(--spacing-xl); padding-bottom: var(--spacing-lg); border-top: 1px solid var(--color-border);">
+      <div class="container">
+        <div class="grid" style="gap: var(--spacing-lg);">
+          <div class="footer__content">
+            <p>&copy; 2026 Stratos. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SNIPPETS: CART DRAWER -->
+    <div id="CartDrawer" class="cart-drawer" aria-hidden="true">
+      <div class="cart-drawer__backdrop" onclick="closeCart()"></div>
+      
+      <div class="cart-drawer__content">
+        <div class="cart-drawer__header">
+          <h2 class="h3">Your Cart</h2>
+          <button class="cart-drawer__close" onclick="closeCart()" aria-label="Close cart">&times;</button>
+        </div>
+
+        <div id="CartDrawerItems" class="cart-drawer__items">
+          <!-- Static Empty State for Preview -->
+          <div class="cart-drawer__empty">
+            <p>Your cart is empty.</p>
+            <button onclick="closeCart()" class="btn btn-secondary" style="margin-top: var(--spacing-sm);">Continue Shopping</button>
+          </div>
+        </div>
+
+        <div class="cart-drawer__footer">
+          <!-- Hidden in empty state -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/application.js"></script>
+  </body>
+</html>

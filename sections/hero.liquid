@@ -1,0 +1,102 @@
+{% schema %}
+{
+  "name": "Hero Stratos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stratos Aether II"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "The Legend Consultant. Everything you loved, elevated. The Aether II is the next leap in our journey to the stars."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Label",
+      "default": "Pre-order Now - $289.00"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text",
+      "label": "Background Marquee Text",
+      "default": "STRATOS STRATOS STRATOS"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Stratos"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="hero">
+  <!-- Background Marquee -->
+  <div class="marquee-wrapper">
+    <div class="marquee">
+      <div class="marquee__inner">
+        <span class="marquee__text">{{ section.settings.marquee_text }}</span>
+        <span class="marquee__text">{{ section.settings.marquee_text }}</span>
+        <span class="marquee__text">{{ section.settings.marquee_text }}</span>
+        <span class="marquee__text">{{ section.settings.marquee_text }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container hover-reveal">
+    <div class="hero__grid">
+      
+      <div class="hero__content fade-in">
+        {% if section.settings.heading != blank %}
+          <h1 style="font-size: clamp(3rem, 5vw, 6rem); line-height: 1; margin-bottom: var(--spacing-md);">
+            {{ section.settings.heading }}
+          </h1>
+        {% endif %}
+
+        {% if section.settings.subheading != blank %}
+          <div style="max-width: 500px; margin-bottom: var(--spacing-lg);">
+            <p class="text-lg" style="color: var(--color-text-light);">
+              {{ section.settings.subheading }}
+            </p>
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_text != blank %}
+          <a href="{{ section.settings.button_link | default: '#' }}" class="btn">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="hero__image-wrapper animate-float">
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 1200 | image_tag: 
+            loading: 'eager', 
+            class: 'hero__image',
+            sizes: '(min-width: 768px) 50vw, 100vw'
+          }}
+        {% else %}
+          <div class="hero__image" style="background: #e5e5e5; height: 500px; display: flex; align-items: center; justify-content: center;">
+            <span style="color: #999;">Placeholder Image</span>
+          </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
